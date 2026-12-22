@@ -1,0 +1,48 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'unsafe-inline';img-src data: https://image.pollinations.ai https://*.pollinations.ai;media-src blob: data:;connect-src https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com https://image.pollinations.ai https://*.pollinations.ai">
+<title>Bermooda</title><style>
+:root{color-scheme:light dark;--bg:#f7fafa;--side:#e8f1f1;--ink:#10292e;--card:#fff;--line:#cfdfe0;--sea:#08737f}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1f24;--side:#09181c;--ink:#e3f0f0;--card:#142d33;--line:#274850;--sea:#43c6cf}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:flex;background:var(--bg);color:var(--ink);font:15px/1.8 Vazirmatn,Tahoma,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 11px}button{cursor:pointer}
+aside{width:250px;background:var(--side);padding:12px;display:flex;flex-direction:column;gap:8px}
+#list{flex:1;overflow:auto}#list button{display:block;width:100%;text-align:start;border:0;background:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#list .on{background:var(--card)}
+main{flex:1;display:flex;flex-direction:column;min-width:0}header{padding:8px 14px;display:flex;gap:10px;align-items:center}header b{color:var(--sea);font-size:20px;flex:1}
+#log{flex:1;overflow:auto;padding:0 16px}.msg,#box{max-width:740px;margin:12px auto}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere}.user{background:var(--side);padding:9px 14px;border-radius:14px;width:fit-content;margin-inline-start:max(0px,calc((100% - 740px)/2))}
+.msg small{display:block;color:var(--sea)}.error{color:#d4483b}img{max-width:100%;border-radius:12px;display:block}
+pre{direction:ltr;text-align:left;background:#082027;color:#d9f3f3;padding:12px;border-radius:10px;overflow:auto;white-space:pre}
+.empty{margin-top:22vh;text-align:center;font-size:24px}
+#box{width:calc(100% - 24px);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px}
+textarea{width:100%;border:0;resize:none;outline:0}:focus-visible{outline:2px solid var(--sea)}
+#row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#mode{min-width:220px;max-width:100%;flex:1}
+.tools{display:flex;gap:6px;align-items:center}
+#send{background:var(--sea);color:var(--bg)}
+#activeModel{font-size:12px;color:var(--sea);background:var(--side);padding:3px 9px;border-radius:20px}
+#voiceStatus{font-size:12px;color:var(--sea);margin:3px 8px;min-height:1em}
+#speakToggle{font-size:12px}
+button:disabled{opacity:.5}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;width:min(420px,92vw)}dialog input{width:100%;direction:ltr}#menu{display:none}
+@media(max-width:700px){aside{display:none;position:fixed;inset:0 0 0 auto;z-index:2;padding-top:max(12px,env(safe-area-inset-top))}.open aside{display:flex}#menu{display:block}}
+</style></head><body>
+<aside><button id="new">+ گفتگوی تازه</button><div id="list"></div><button id="del">حذف این گفتگو</button><button id="set">تنظیمات</button></aside>
+<main><header><button id="menu" aria-label="منو">☰</button><b>Bermooda</b><span id="activeModel">برمودا های</span></header><div id="log"></div>
+<div id="box">
+<textarea id="input" rows="2" dir="auto" placeholder="پیام خود را بنویسید…"></textarea>
+<div id="row">
+<select id="mode" aria-label="انتخاب مدل">
+<option value="bermooda-hi">✦ برمودا های — دستیار روزمره</option>
+<option value="bermooda-code">⌘ برمودا کد — برنامه‌نویسی</option>
+<option value="bermooda-picture">✧ برمودا پیکچر — ساخت تصویر</option>
+</select>
+<div class="tools">
+<button id="mic" type="button" title="گفتار به متن" aria-label="گفتار به متن">🎙</button>
+<button id="speakToggle" type="button" title="خواندن پاسخ‌ها با صدا" aria-pressed="false">🔊 صدا: خاموش</button>
+<button id="send">ارسال</button>
+</div></div>
+<p id="voiceStatus" aria-live="polite"></p></div></main>
+<dialog id="dlg"><div id="fields"></div><p><small>کلیدهای اختیاری فقط روی همین دستگاه و بدون رمزنگاری ذخیره می‌شوند؛ برای انتشار عمومی از سرور امن استفاده کنید.</small></p><button id="save">ذخیره</button></dialog>
+<script src="core.js"></script><script src="app.js"></script></body></html>
