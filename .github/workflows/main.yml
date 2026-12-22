@@ -1,0 +1,48 @@
+
+name: Bermooda Windows 7 Installer
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build Windows 7 Setup
+    runs-on: windows-2022
+
+    steps:
+      - name: Download Project
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set Compatible Electron Versions
+        run: |
+          npm pkg set "devDependencies.electron=22.3.27"
+          npm pkg set "devDependencies.electron-builder=24.13.3"
+
+      - name: Install Dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run Tests
+        run: npm test
+
+      - name: Build Windows Installer
+        run: npx electron-builder --win nsis --x64 --ia32 --publish never
+
+      - name: Upload Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bermooda-Windows7-Installer
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 14
